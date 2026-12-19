@@ -424,7 +424,11 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                         <h2 className="tickets-title">🎟️ Get Your Tickets</h2>
                         {!isEventPast() && (
                           <div className="booking-fee-note">
-                            * All prices include booking fees
+                            {tickets.some(
+                              (t: any) => Number(t.price) > 0
+                            )
+                              ? "* All prices include booking fees"
+                              : "Free event: no booking fee or VAT"}
                           </div>
                         )}
                       </div>
@@ -471,7 +475,7 @@ const DetailsBanner = ({ id, data, loading, error }: Props) => {
                                       fixedDecimalScale={true}
                                     />
                                   )}
-                                  {item.booking_fee > 0 && (
+                                  {item.booking_fee > 0 && item.price > 0 && (
                                     <span className="fee-note">
                                       + {currency}
                                       {Number(item.booking_fee).toFixed(2)} fee
