@@ -14,6 +14,7 @@ import { validationSchema } from "./validation";
 import { NumericFormat } from "react-number-format";
 import { Link, useNavigate } from "react-router-dom";
 import { getCurrency, getCurrencyName } from "../../utils/functions";
+import { getTaxPercent } from "../../utils/pricing";
 import PaystackPop from "@paystack/inline-js";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -44,7 +45,7 @@ interface IBoolean {
 const CheckoutForm = (props: Props) => {
   const { tickets, data, totalAmount, subTotal, totalbookingFee, vat } = props;
   const defaultCountryCode = process.env.REACT_APP_COUNTRYCODE;
-  const taxPercent = Number(process.env.REACT_APP_TAXPERCENT);
+  const taxPercent = getTaxPercent();
   const baseUrl = process.env.REACT_APP_BASEURL;
   const paystackKey = process.env.REACT_APP_PAYSTACK_KEY;
 
@@ -561,34 +562,38 @@ const CheckoutForm = (props: Props) => {
                 </span>
               </div>
 
-              <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                <span>Booking Fee</span>
-                <span>
-                  <NumericFormat
-                    value={Number(totalbookingFee).toFixed(2)}
-                    displayType={"text"}
-                    thousandSeparator={true}
-                    prefix={`${currency}`}
-                  />
-                </span>
-              </div>
-
-              <div className="flex justify-between text-gray-600 dark:text-gray-400">
-                <span className="flex items-center gap-2">
-                  VAT
-                  <span className="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded-full text-xs">
-                    {taxPercent}%
+              {Number(totalbookingFee) > 0 && (
+                <div className="flex justify-between text-gray-600 dark:text-gray-400">
+                  <span>Booking Fee</span>
+                  <span>
+                    <NumericFormat
+                      value={Number(totalbookingFee).toFixed(2)}
+                      displayType={"text"}
+                      thousandSeparator={true}
+                      prefix={`${currency}`}
+                    />
                   </span>
-                </span>
-                <span>
-                  <NumericFormat
-                    value={Number(vat).toFixed(2)}
-                    displayType={"text"}
-                    thousandSeparator={true}
-                    prefix={`${currency}`}
-                  />
-                </span>
-              </div>
+                </div>
+              )}
+
+              {Number(vat) > 0 && (
+                <div className="flex justify-between text-gray-600 dark:text-gray-400">
+                  <span className="flex items-center gap-2">
+                    VAT
+                    <span className="px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded-full text-xs">
+                      {taxPercent}%
+                    </span>
+                  </span>
+                  <span>
+                    <NumericFormat
+                      value={Number(vat).toFixed(2)}
+                      displayType={"text"}
+                      thousandSeparator={true}
+                      prefix={`${currency}`}
+                    />
+                  </span>
+                </div>
+              )}
 
               {/* Total */}
               <div className="flex justify-between items-center pt-4 border-t border-gray-200 dark:border-gray-600">
