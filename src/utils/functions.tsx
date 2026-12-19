@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { currencies } from "../constant";
 
 const defaultCurrency = process.env.REACT_APP_CURRENCY;
@@ -9,7 +10,7 @@ export const getTags = (tags: string) => {
 };
 
 export const convertHTMLCode = (description: string) => {
-  return <div dangerouslySetInnerHTML={{ __html: description }} />;
+  return <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(description || "") }} />;
 };
 
 export const getCurrency = (data: any) => {
