@@ -119,7 +119,7 @@ const CreateEventForm: React.FC = () => {
       },
     ],
     chargesBearer: "client",
-    currency: "",
+    currency: "NGN",
     eventType: "",
     banner: [],
     start: [
@@ -634,7 +634,7 @@ const CreateEventForm: React.FC = () => {
                   value={eventData.venue}
                   onChange={handleChange}
                   required
-                  placeholder="London, England"
+                  placeholder="Lagos, Nigeria"
                 />
               </div>
 
@@ -975,10 +975,10 @@ const CreateEventForm: React.FC = () => {
                     onChange={(e) => handleCurrencyChange(e.target.value)}
                   >
                     <option value="">Select Currency</option>
-                    <option value="GBP">GBP</option>
-                    <option value="USD">USD</option>
                     <option value="NGN">NGN</option>
+                    <option value="USD">USD</option>
                     <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
                   </select>
                 </div>
               </div>
