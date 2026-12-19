@@ -1,5 +1,6 @@
 import { BiSolidDollarCircle } from "react-icons/bi";
 import { Link } from "react-router-dom";
+import { SUPPORT_EMAIL } from "../../constant";
 import verify1 from "../../assets/images/verify1.png";
 import verify2 from "../../assets/images/verify2.png";
 import verify3 from "../../assets/images/verify3.png";
@@ -52,7 +53,7 @@ function Organisers() {
               </Link>
 
               <Link
-                to="mailto:help@motickets.co.uk"
+                to={`mailto:${SUPPORT_EMAIL}`}
                 target="_blank"
                 className="inline-flex items-center justify-center  w-full px-5 py-3 text-sm font-medium text-center text-white bg-[#0A0D36] border  rounded-full sm:w-auto focus:ring-4  hover:text-white "
               >
@@ -674,7 +675,7 @@ function Organisers() {
                     {/* <strong>Large & Complex Events</strong> */}
                     <strong>Custom Prices</strong>
                   </h3>
-                  <Link to="mailto:help@motickets.co.uk">
+                  <Link to={`mailto:${SUPPORT_EMAIL}`}>
                     <button
                       type="button"
                       className="inline-block w-full rounded bg-[#c10006] px-6 pt-2.5 pb-2 text-xs font-medium uppercase leading-normal text-white shadow-[0_4px_9px_-4px_#3b71ca] transition duration-150 ease-in-out hover:bg-primary-600 hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:bg-primary-600 focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] focus:outline-none focus:ring-0 active:bg-primary-700 active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.3),0_4px_18px_0_rgba(59,113,202,0.2)] dark:shadow-[0_4px_9px_-4px_rgba(59,113,202,0.5)] dark:hover:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:focus:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)] dark:active:shadow-[0_8px_9px_-4px_rgba(59,113,202,0.2),0_4px_18px_0_rgba(59,113,202,0.1)]"
