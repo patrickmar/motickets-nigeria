@@ -916,10 +916,10 @@ const EditEventForm: React.FC = () => {
                     onChange={(e) => handleCurrencyChange(e.target.value)}
                   >
                     <option value="">Select Currency</option>
-                    <option value="GBP">GBP</option>
-                    <option value="USD">USD</option>
                     <option value="NGN">NGN</option>
+                    <option value="USD">USD</option>
                     <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
                   </select>
                 </div>
               </div>
