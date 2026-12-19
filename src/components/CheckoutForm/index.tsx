@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ChangeEvent,
   FocusEvent,
@@ -113,7 +112,6 @@ const CheckoutForm = (props: Props) => {
     e.preventDefault();
     setIsLoading(true);
 
-    console.log("🔄 Starting Paystack payment process...");
 
     if (!terms) {
       toast.error("Please accept the terms and conditions");
@@ -140,13 +138,6 @@ const CheckoutForm = (props: Props) => {
         },
       };
 
-      console.log("📤 Payload being sent:", payload);
-      console.log(
-        "🔑 Paystack Key (first 10 chars):",
-        paystackKey?.substring(0, 10) + "..."
-      );
-      console.log("💰 Amount in kobo:", totalAmountInKobo);
-      console.log("📧 Customer email:", email);
 
       const apiResponse = await axios.post(
         `${baseUrl}/paystack/initialise_transaction`,
@@ -159,18 +150,12 @@ const CheckoutForm = (props: Props) => {
         }
       );
 
-      console.log("✅ Paystack API Response:", apiResponse);
 
       if (apiResponse.data.status === true) {
-        console.log(
-          "🎯 Access code received:",
-          apiResponse.data.data.access_code
-        );
         const popup = new PaystackPop();
 
         popup.resumeTransaction(apiResponse.data.data.access_code, {
-          onSuccess: (transaction) => {
-            console.log("💰 Payment successful:", transaction);
+          onSuccess: (transaction: any) => {
             navigate("/success", {
               state: {
                 tickets,
@@ -184,32 +169,25 @@ const CheckoutForm = (props: Props) => {
               },
             });
           },
-          onLoad: (response) => {
-            console.log("📦 Paystack popup loaded:", response);
+          onLoad: (response: any) => {
           },
           onCancel: () => {
-            console.log("❌ Payment cancelled by user");
             toast.info("Payment was cancelled");
             setIsLoading(false);
           },
-          onError: (error) => {
-            console.log("🚨 Paystack error:", error);
-            console.log("📋 Error details:", error.message, error.stack);
+          onError: (error: any) => {
             toast.error(`Payment failed: ${error.message}`);
             setIsLoading(false);
           },
         });
       } else {
-        console.log("❌ Paystack returned false status:", apiResponse.data);
         throw new Error(
           apiResponse.data.message ||
             "Failed to generate Paystack authorization URL"
         );
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("💥 Payment initiation failed:", error);
-      console.log("📋 Error response:", error.response?.data);
-      console.log("🔧 Error config:", error.config);
 
       const errorMessage =
         error.response?.data?.message ||

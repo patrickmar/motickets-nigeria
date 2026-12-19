@@ -1,5 +1,5 @@
 // import React from "react";
-import { useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import CheckoutForm from "../../components/CheckoutForm";
 // import { useParams } from "react-router-dom";
 
@@ -34,6 +34,11 @@ const Checkout = (props: Props) => {
   const taxPercent = Number(process.env.REACT_APP_TAXPERCENT || 0);
   const vat = (taxPercent / 100) * subtotal;
   const totalAmount = subtotal + totalbookingFee + vat;
+
+  // Nothing selected (direct visit or refresh without cart): send back to events
+  if (tickets.length === 0) {
+    return <Navigate to="/events" replace />;
+  }
 
   return (
     <CheckoutForm

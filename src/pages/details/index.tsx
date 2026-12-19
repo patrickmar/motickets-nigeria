@@ -8,7 +8,6 @@ type Props = {};
 const Details = (props: Props) => {
   const { id } = useParams();
   const { data, loading, error } = useFetch(`/event_slug/${id}`);
-  console.log(data);
 
   return (
     <div className="">

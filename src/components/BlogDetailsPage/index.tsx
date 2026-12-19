@@ -3,6 +3,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { getSinglePost } from "../../services/index/post";
 import { Helmet } from "react-helmet-async";
+import DOMPurify from "dompurify";
 
 const BlogDetailsPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -103,7 +104,9 @@ const BlogDetailsPage = () => {
             />
             <h2 className="text-4xl font-bold mt-4 mb-2">{data.title}</h2>
             <div
-              dangerouslySetInnerHTML={{ __html: data.description }}
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(data.description || ""),
+              }}
               className="text-gray-700 mb-4"
             />
           </div>

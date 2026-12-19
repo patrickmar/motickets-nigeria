@@ -32,6 +32,8 @@ import FinancialTable from "./pages/dashboard/Financial";
 import Blog from "./pages/blog";
 import BlogDetailsPage from "./components/BlogDetailsPage";
 import { HelmetProvider } from "react-helmet-async";
+import NotFound from "./components/NotFound";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -44,6 +46,7 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <ToastContainer />
         <BrowserRouter>
+          <ErrorBoundary>
           <Routes>
             <Route element={<PublicRoute />}>
               <Route index path="/" element={<Home />} />
@@ -52,8 +55,8 @@ function App() {
               <Route path="/events" element={<AllEvents />} />
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/organisers" element={<Organisers />} />
-              <Route path="/faq" element={<Terms />} />
-              <Route path="/terms" element={<Faq />} />
+              <Route path="/faq" element={<Faq />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="/corporate-profile" element={<Profile />} />
               <Route path="/corporate-philosophy" element={<Philosophy />} />
               <Route path="/success" element={<Success />} />
@@ -118,8 +121,10 @@ function App() {
                 path="/password/reset/:token"
                 element={<ResetPassword />}
               />
+              <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
+          </ErrorBoundary>
           <Toaster />
         </BrowserRouter>
       </QueryClientProvider>

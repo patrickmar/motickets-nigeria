@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import axios from "axios";
 import { NumericFormat } from "react-number-format";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -49,6 +49,9 @@ const SuccessComponent = (props: Props) => {
   const [validatePay, setValidatePay] = useState(payValidated);
   const [loading, setLoading] = useState(true); // Start with loading true
   const [payres, setPayres] = useState<any>({});
+  // Guards against verify/dispense running more than once for the same payment
+  const startedRef = useRef(false);
+  const issuedKey = `moticketsIssued:${reference}`;
 
   // Prepare merged data for dispense
   const newJson = {
@@ -92,6 +95,9 @@ const SuccessComponent = (props: Props) => {
           );
 
           if (dispenseResponse.data.error === false) {
+            try {
+              sessionStorage.setItem(issuedKey, "1");
+            } catch (e) {}
             setValidatePay(true);
             toast.success("Payment successful! Tickets have been issued.");
           } else {
@@ -118,14 +124,27 @@ const SuccessComponent = (props: Props) => {
   }, [reference, baseUrl, mergedData, tick]);
 
   useEffect(() => {
-    // Only verify payment if not already validated
-    if (!validatePay && reference) {
-      verifyPayment();
-    } else if (!reference) {
+    if (startedRef.current) return;
+    if (!reference) {
       setLoading(false);
       setValidatePay(false);
+      return;
     }
-  }, [validatePay, reference, verifyPayment]);
+    if (validatePay) return;
+    startedRef.current = true;
+
+    // Page refreshed after tickets were already issued: do not issue again
+    let alreadyIssued = false;
+    try {
+      alreadyIssued = sessionStorage.getItem(issuedKey) === "1";
+    } catch (e) {}
+    if (alreadyIssued) {
+      setValidatePay(true);
+      setLoading(false);
+      return;
+    }
+    verifyPayment();
+  }, [validatePay, reference, verifyPayment, issuedKey]);
 
   const resetState = () => {
     setTick([]);
