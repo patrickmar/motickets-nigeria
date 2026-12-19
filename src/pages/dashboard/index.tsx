@@ -9,6 +9,7 @@ import FinancialCard from "./FinancialCard";
 import FinancialTable from "./Financial";
 import EditProfile from "./EditProfile";
 import { useAvatar } from "../../context/AvatarContext";
+import { getCurrency } from "../../utils/functions";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
 import { useGetHostEventByIdQuery } from "../../redux/api/eventApi";
@@ -230,9 +231,7 @@ const Dashboard: React.FC = () => {
                         <div className="amount">
                           <span className="title">Total Revenue</span>
                           <span className="amount--value">
-                            {allTicketData.length > 0
-                              ? `£${dashboardStats.totalRevenue.toFixed(2)}`
-                              : `₦${dashboardStats.totalRevenue.toFixed(2)}`}
+                            {`₦${dashboardStats.totalRevenue.toFixed(2)}`}
                           </span>
                           <span className="amount-subtitle">
                             {allTicketData.length > 0
@@ -372,7 +371,8 @@ const Dashboard: React.FC = () => {
                                 eventTickets.length > 0 ? (
                                   <div className="event-stats">
                                     <p className="event-price">
-                                      £{eventRevenue.toFixed(2)} revenue
+                                      {getCurrency(event)}
+                                      {eventRevenue.toFixed(2)} revenue
                                     </p>
                                     <p className="event-price">
                                       {eventUniqueTransactions} transactions •{" "}
@@ -386,7 +386,7 @@ const Dashboard: React.FC = () => {
                                   </div>
                                 ) : (
                                   <p className="event-price">
-                                    £
+                                    {getCurrency(event)}
                                     {event.ticketCategories.reduce(
                                       (min, cat) =>
                                         Math.min(
@@ -397,7 +397,7 @@ const Dashboard: React.FC = () => {
                                         event.ticketCategories[0]?.price,
                                       ) || 0,
                                     )}{" "}
-                                    - £
+                                    - {getCurrency(event)}
                                     {event.ticketCategories.reduce(
                                       (max, cat) =>
                                         Math.max(
