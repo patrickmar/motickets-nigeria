@@ -1,4 +1,5 @@
 import React from "react";
+import { SUPPORT_EMAIL } from "../../constant";
 
 const TermsAndConditions = () => {
   return (
@@ -47,7 +48,7 @@ const TermsAndConditions = () => {
                 <div className="bg-indigo-100 p-5 px-10 w-full flex items-center">
                   <p className="text-gray-700 text-sm">
                     To request a refund, please send an email to
-                    help@motickets.co.uk. Please be aware that refund policies
+                    {SUPPORT_EMAIL}. Please be aware that refund policies
                     may vary for each event, and the specific policy will be
                     communicated on your ticket. Your refund request will be
                     forwarded to the event organizer for review. You will
