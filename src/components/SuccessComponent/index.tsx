@@ -3,6 +3,7 @@ import axios from "axios";
 import { NumericFormat } from "react-number-format";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getCurrency } from "../../utils/functions";
+import { getTaxPercent } from "../../utils/pricing";
 import "./styles.scss";
 import ContentWrapper from "../ContentWrapper";
 import { toast } from "react-toastify";
@@ -208,33 +209,37 @@ const SuccessComponent = (props: Props) => {
                       />
                     </dd>
                   </div>
-                  <div className="flex justify-between">
-                    <dt className="text-base text-customBlack">Booking Fee</dt>
-                    <dd className="text-base font-medium text-customBlack">
-                      <NumericFormat
-                        value={Number(totalbookingFee).toFixed(2)}
-                        displayType="text"
-                        thousandSeparator
-                        prefix={currency}
-                      />
-                    </dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-base text-customBlack">
-                      VAT{" "}
-                      <span className="ml-2 bg-gray-200 px-2 py-1 text-xs text-gray-600">
-                        {process.env.REACT_APP_TAXPERCENT}%
-                      </span>
-                    </dt>
-                    <dd className="text-base font-medium text-customBlack">
-                      <NumericFormat
-                        value={Number(vat).toFixed(2)}
-                        displayType="text"
-                        thousandSeparator
-                        prefix={currency}
-                      />
-                    </dd>
-                  </div>
+                  {Number(totalbookingFee) > 0 && (
+                    <div className="flex justify-between">
+                      <dt className="text-base text-customBlack">Booking Fee</dt>
+                      <dd className="text-base font-medium text-customBlack">
+                        <NumericFormat
+                          value={Number(totalbookingFee).toFixed(2)}
+                          displayType="text"
+                          thousandSeparator
+                          prefix={currency}
+                        />
+                      </dd>
+                    </div>
+                  )}
+                  {Number(vat) > 0 && (
+                    <div className="flex justify-between">
+                      <dt className="text-base text-customBlack">
+                        VAT{" "}
+                        <span className="ml-2 bg-gray-200 px-2 py-1 text-xs text-gray-600">
+                          {getTaxPercent()}%
+                        </span>
+                      </dt>
+                      <dd className="text-base font-medium text-customBlack">
+                        <NumericFormat
+                          value={Number(vat).toFixed(2)}
+                          displayType="text"
+                          thousandSeparator
+                          prefix={currency}
+                        />
+                      </dd>
+                    </div>
+                  )}
                   <div className="flex justify-between border-t border-gray-200 pt-6 mt-4">
                     <dt className="text-lg font-bold text-red-600">Total</dt>
                     <dd className="text-lg font-bold text-red-600">
