@@ -22,7 +22,7 @@ export const currencies = [
 export const countries = [
   {
     name: "Nigeria",
-    url: "https://motickets.co.uk",
+    url: "https://motickets.ng",
     code: "NG",
   },
   // {
@@ -153,3 +153,7 @@ export const offers = [
     imgs: `${imgurl}/offer_images/5.png`,
   },
 ];
+
+// Support contact shown on the terms and organisers pages. Override with REACT_APP_SUPPORT_EMAIL.
+export const SUPPORT_EMAIL =
+  process.env.REACT_APP_SUPPORT_EMAIL || "support@moloyal.com";
