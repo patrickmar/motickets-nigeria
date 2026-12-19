@@ -148,10 +148,10 @@ export const userApi = createApi({
     }),
 
     resetPassword: builder.mutation({
-      query: ({ email, newpassword }) => ({
+      query: ({ email, token, newpassword }) => ({
         url: "/resetpass",
         method: "POST",
-        body: { email, newpassword },
+        body: { email, token, newpassword },
       }),
     }),
   }),

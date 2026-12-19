@@ -1,14 +1,17 @@
 import React, { FormEvent, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useResetPasswordMutation } from "../../../../redux/api/userApi";
 import toast from "react-hot-toast";
 
 const ResetPassword: React.FC = () => {
-  const [email, setEmail] = useState<string>(""); // Initialize email state
+  const location = useLocation();
+  const [email, setEmail] = useState<string>(
+    (location.state as { email?: string } | null)?.email || ""
+  );
   const [password, setPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
-  const { token } = useParams<{ token: string }>();
-  //console.log(token);
+  const { token: tokenFromUrl } = useParams<{ token: string }>();
+  const [token, setToken] = useState<string>(tokenFromUrl || "");
   const navigate = useNavigate();
   const [resetPassword, { isLoading, error, isSuccess }] =
     useResetPasswordMutation();
@@ -23,7 +26,11 @@ const ResetPassword: React.FC = () => {
       toast.error("Please provide your email address.");
       return;
     }
-    resetPassword({ email, newpassword: password });
+    if (!token.trim()) {
+      toast.error("Please enter the code from your email.");
+      return;
+    }
+    resetPassword({ email, token: token.trim(), newpassword: password });
   };
 
   useEffect(() => {
@@ -64,6 +71,25 @@ const ResetPassword: React.FC = () => {
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
+                    className="py-3 px-4 block w-full border-2 border-gray-500 rounded-md text-sm focus:border-blue-500 focus:ring-blue-500 shadow-sm"
+                    required
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="token"
+                    className="block text-sm font-bold ml-1 mb-2 dark:text-white"
+                  >
+                    Code from your email
+                  </label>
+                  <input
+                    type="text"
+                    id="token"
+                    name="token"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
                     className="py-3 px-4 block w-full border-2 border-gray-500 rounded-md text-sm focus:border-blue-500 focus:ring-blue-500 shadow-sm"
                     required
                   />

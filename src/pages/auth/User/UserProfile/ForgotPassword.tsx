@@ -24,9 +24,12 @@ const ForgotPassword: React.FC = () => {
       toast.error((error as any)?.data?.message);
     }
     if (isSuccess) {
-      toast.success("Email sent. Please check your inbox");
+      toast.success(
+        "Email sent. Enter the code from your inbox to set a new password"
+      );
+      navigate("/password/reset", { state: { email } });
     }
-  }, [error, isSuccess, navigate]);
+  }, [error, isSuccess, navigate]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submitHandler = (e: FormEvent) => {
     e.preventDefault();

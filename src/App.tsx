@@ -117,6 +117,7 @@ function App() {
                 }
               />
               <Route path="/password/forgot" element={<ForgotPassword />} />
+              <Route path="/password/reset" element={<ResetPassword />} />
               <Route
                 path="/password/reset/:token"
                 element={<ResetPassword />}
